@@ -45,6 +45,7 @@ class RegisterAPI(APIView):
                 
             serializer_class = Registerserializer(data=request.data)
             if serializer_class.is_valid():
+                
                 with transaction.atomic():
                     serializer_class.save()
                 return Response({'message':serializer_class.data,"status":status.HTTP_201_CREATED},status.HTTP_201_CREATED)
