@@ -1,0 +1,50 @@
+{% load static %}
+<div class="container-fluid page-body-wrapper">
+  <nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav">
+      <li class="nav-item nav-category">Menu</li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">
+          <i class="mdi mdi-grid-large menu-icon"></i>
+          <span class="menu-title">Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'user-profile' %}">
+          <i class="mdi mdi-account-circle" style="font-size: 25px;"></i>
+          <span class="menu-title">&nbsp;Profile</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'product' %}">
+          <i class="mdi mdi-package-variant" style="font-size: 25px;"></i>
+          <span class="menu-title">&nbsp;Product</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'product-list' %}">
+          <i class="mdi mdi-format-list-bulleted" style="font-size: 25px;"></i>
+          <span class="menu-title">&nbsp;Product List</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'shop' %}">
+          <i class="mdi mdi-view-grid" style="font-size: 25px;"></i>
+          <span class="menu-title">&nbsp;Shop</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'cart-screen' %}">
+          <i class="mdi mdi-cart" style="font-size: 25px;"></i>
+          <span class="menu-title">&nbsp;Cart</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'order-history' %}">
+          <i class="mdi mdi-history" style="font-size: 25px;"></i>
+          <span class="menu-title">&nbsp;Orders</span>
+        </a>
+      </li>
+      
+    </ul>
+  </nav>

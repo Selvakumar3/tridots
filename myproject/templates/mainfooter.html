@@ -1,0 +1,50 @@
+{% load static %}
+
+<script src="{% static 'js/jquery-3.6.1.min.js' %}"></script>  
+<script src="{% static 'plugins/sweetalert2/sweetalert2.min.js' %}"></script>
+<script src="{% static 'js/vendor.bundle.base.js' %}"></script>
+<script src="{% static 'plugins/datatables/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+<script src="{% static 'plugins/table2Excell/Jquery.table2excel.js' %}"></script>
+<script src="{% static 'plugins/htmltopdf/jspdf.min.js' %}"></script>
+<script src="{% static 'plugins/htmltopdf/jspdf.plugin.autotable.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'plugins/dynatree/Jquery-ui.js' %}"></script>
+<script type="text/javascript" src="{% static 'plugins/dynatree/Jquery.dynatree.js' %}"></script>
+<script src="{% static 'plugins/moment/moment.min.js' %}"></script>
+<script src="{% static 'plugins/select2/select2.min.js' %}"></script>
+<script src="{% static 'js/select2.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap-datepicker/bootstrap-datepicker.min.js' %}"></script>
+<script src="{% static 'js/chart.umd.js' %}"></script>
+<script src="{% static 'js/off-canvas.js' %}"></script> 
+<script src="{% static 'js/template.js' %}"></script>
+<script src="{% static 'js/settings.js' %}"></script>
+<script src="{% static 'js/hoverable-collapse.js' %}"></script>
+<script src="{% static 'js/todolist.js' %}"></script>
+<script src="{% static 'js/progressbar.min.js' %}"></script>
+
+{% if messages %}
+{% for message in messages %}
+
+<script>
+  function showMsg(msg, type) {
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+    });
+
+    Toast.fire({
+      icon: (type == 1 ? 'success' : 'error'),
+      title: msg
+    })
+  }
+</script>
+<script>
+  var errorcode = '{{message.tags}}' == 'success' ? 1 : 2;
+  showMsg('{{message}}', errorcode);
+</script>
+
+{% endfor %}
+{% endif %}

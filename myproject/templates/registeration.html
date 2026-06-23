@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register</title>
+  <!-- Bootstrap 5.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .position-relative .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header text-center">
+            <h4>Create an Account</h4>
+          </div>
+          <div class="card-body">
+            <form method="POST" action="{% url 'user-register' %}" enctype="multipart/form-data" id="frmRegisteration">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input name="txtUserName" id="txtUserName" autocomplete="off" required value="{{data.username}}" class="form-control" placeholder="Enter username" type="text">
+                <span class="error-message fs-14" style="color: red;"></span>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input name="txtEmail" id="txtEmail" autocomplete="off" required value="{{data.email_id}}" class="form-control" placeholder="Enter email" type="email">
+                <span class="error-message fs-14" style="color: red;"></span>
+              </div>
+              <div class="mb-4">
+                <label class="label-title">Mobile number</label>
+                <input name="txtMobileNo" id="txtMobileNo" autocomplete="off" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" data-validate="true" value="{{data.mobile_number}}" class="form-control" placeholder="Enter your mobile no" maxlength="10" type="text">
+                <span class="error-message fs-14" style="color: red;"></span>
+              </div>
+              <div class="mb-3 position-relative">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+                <i class="bi bi-eye-slash toggle-password" id="togglePassword"></i>
+              </div>
+              <div class="mb-3 position-relative">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+                <i class="bi bi-eye-slash toggle-password" id="toggleConfirmPassword"></i>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Register now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.2 JS (optional, for interactivity) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Toggle password visibility
+    const togglePassword = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+
+    togglePassword.addEventListener("click", () => {
+      const type = password.getAttribute("type") === "password" ? "text" : "password";
+      password.setAttribute("type", type);
+      togglePassword.classList.toggle("bi-eye");
+      togglePassword.classList.toggle("bi-eye-slash");
+    });
+
+    const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    toggleConfirmPassword.addEventListener("click", () => {
+      const type = confirmPassword.getAttribute("type") === "password" ? "text" : "password";
+      confirmPassword.setAttribute("type", type);
+      toggleConfirmPassword.classList.toggle("bi-eye");
+      toggleConfirmPassword.classList.toggle("bi-eye-slash");
+    });
+  </script>
+  
+
+</body>
+</html>

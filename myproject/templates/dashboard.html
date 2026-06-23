@@ -1,0 +1,487 @@
+{% extends "main.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --bg-deep: #0a0c10;
+    --bg-card: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.08);
+    --gold: #c9a84c;
+    --gold-soft: rgba(201, 168, 76, 0.15);
+    --gold-glow: rgba(201, 168, 76, 0.06);
+    --text-primary: #f0ece4;
+    --text-muted: rgba(240, 236, 228, 0.45);
+    --danger: #e05c6a;
+    --danger-soft: rgba(224, 92, 106, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .up-scene {
+    min-height: 100vh;
+    background: var(--bg-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Ambient background grid ── */
+  .up-scene::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201, 168, 76, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 168, 76, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  /* ── Radial glow blob ── */
+  .up-scene::after {
+    content: '';
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.07) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+    pointer-events: none;
+    animation: blobDrift 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes blobDrift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+
+    to {
+      transform: translate(-60px, 80px) scale(1.12);
+    }
+  }
+
+  /* ── Card ── */
+  .up-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    padding: 3rem 3rem 2.6rem;
+    position: relative;
+    animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    box-shadow:
+      0 0 0 1px rgba(201, 168, 76, 0.08),
+      0 40px 80px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  @keyframes cardIn {
+    from {
+      opacity: 0;
+      transform: translateY(32px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* gold top accent line */
+  .up-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 50%;
+  }
+
+  /* ── Avatar ring ── */
+  .up-avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.2rem;
+    animation: cardIn 0.9s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .up-avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 0 8px var(--gold-glow), 0 0 40px rgba(201, 168, 76, 0.18);
+  }
+
+  .up-avatar svg {
+    width: 36px;
+    height: 36px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .up-avatar::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201, 168, 76, 0.25);
+    animation: spinSlow 18s linear infinite;
+  }
+
+  @keyframes spinSlow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ── Heading ── */
+  .up-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-bottom: 0.35rem;
+    animation: cardIn 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .up-sub {
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.4rem;
+    animation: cardIn 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ── Divider ── */
+  .up-divider {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 0 0 2rem;
+    animation: cardIn 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ── Info rows ── */
+  .up-field {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    transition: background 0.25s, border-color 0.25s;
+    animation: cardIn 0.9s calc(0.3s + var(--i)*0.08s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .up-field:hover {
+    background: rgba(201, 168, 76, 0.06);
+    border-color: rgba(201, 168, 76, 0.22);
+  }
+
+  .up-field-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .up-field-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .up-field-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .up-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .up-value {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Status badge ── */
+  .up-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5cdb95;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    background: rgba(92, 219, 149, 0.08);
+    border: 1px solid rgba(92, 219, 149, 0.2);
+    animation: cardIn 0.9s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    width: fit-content;
+    margin: 0 auto 2rem;
+  }
+
+  .up-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #5cdb95;
+    box-shadow: 0 0 6px #5cdb95;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.5;
+      transform: scale(0.8);
+    }
+  }
+
+  /* ── Logout button ── */
+  .up-logout-wrap {
+    margin-top: 1.8rem;
+    animation: cardIn 0.9s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .up-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(224, 92, 106, 0.25);
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.15s;
+    cursor: pointer;
+  }
+
+  .up-logout svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .up-logout:hover {
+    background: rgba(224, 92, 106, 0.2);
+    border-color: rgba(224, 92, 106, 0.5);
+    box-shadow: 0 0 24px rgba(224, 92, 106, 0.18);
+    transform: translateY(-1px);
+  }
+
+  .up-logout:active {
+    transform: translateY(0);
+  }
+
+  /* ── Footer ── */
+  .up-footer {
+    text-align: center;
+    margin-top: 2.2rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    animation: cardIn 0.9s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Corner decorations */
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+  }
+
+  .corner--tl {
+    top: 14px;
+    left: 14px;
+    border-top: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+  }
+
+  .corner--tr {
+    top: 14px;
+    right: 14px;
+    border-top: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+  }
+
+  .corner--bl {
+    bottom: 14px;
+    left: 14px;
+    border-bottom: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+  }
+
+  .corner--br {
+    bottom: 14px;
+    right: 14px;
+    border-bottom: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+  }
+</style>
+
+<div class="up-scene">
+  <div class="up-card">
+
+    <!-- Corner accents -->
+    <div class="corner corner--tl"></div>
+    <div class="corner corner--tr"></div>
+    <div class="corner corner--bl"></div>
+    <div class="corner corner--br"></div>
+
+    <!-- Avatar -->
+    <div class="up-avatar-wrap">
+      <div class="up-avatar">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Heading -->
+    <h2 class="up-heading">Account Overview</h2>
+    <p class="up-sub">Authenticated Session</p>
+
+    <!-- Status badge -->
+    <div class="up-badge">
+      <span class="up-badge-dot"></span>
+      Active
+    </div>
+
+    <hr class="up-divider">
+
+    <!-- Username field -->
+    <div class="up-field" style="--i:0">
+      <div class="up-field-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </div>
+      <div class="up-field-body">
+        <div class="up-label">Username</div>
+        <div class="up-value">{{ username }}</div>
+      </div>
+    </div>
+
+    <!-- Email field -->
+    <div class="up-field" style="--i:1">
+      <div class="up-field-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m2 7 10 7 10-7" />
+        </svg>
+      </div>
+      <div class="up-field-body">
+        <div class="up-label">Email Address</div>
+        <div class="up-value">{{ email_id }}</div>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="up-logout-wrap">
+      <a href="/user-logout/" class="up-logout">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        Sign Out
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <p class="up-footer">© 2025 Your Company &nbsp;·&nbsp; All rights reserved</p>
+  </div>
+</div>
+
+{% endblock content %}
+{% block footer %}
+<script>
+  // Subtle tilt on card hover
+  const card = document.querySelector('.up-card');
+  if (card) {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.5s ease';
+      setTimeout(() => card.style.transition = '', 500);
+    });
+  }
+</script>
+{% endblock footer %}
