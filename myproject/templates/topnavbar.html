@@ -26,16 +26,7 @@
                 <a class="nav-link" id="UserDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                     <img class="img-xs rounded-circle" src="{% static 'images/abstract-logo.jpg' %}"
                         alt="Profile image"> </a>
-                <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
-                    <div class="dropdown-header text-center">
-                        <img class="img-md rounded-circle w-100" src=""
-                            alt="Profile image">
-                        <p class="mb-1 mt-3 fw-semibold"></p>
-                        <p class="fw-light text-muted mb-0"></p>
-                    </div>
-                    <a class="dropdown-item" href="{% url 'user-profile' %}"><i
-                            class="dropdown-item-icon mdi mdi-account-outline text-success me-2"></i> My Profile
-                        <span class="fa fa-certificate ms-2 mt-0 text-primary"></span></a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">    
                     <a class="dropdown-item"  href="{% url 'user-logout' %}"><i
                             class="dropdown-item-icon mdi mdi-power text-danger me-2"></i>Log Out</a>
                 </div>

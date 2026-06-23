@@ -45,12 +45,12 @@ class RegisterAPI(APIView):
                 
             serializer_class = Registerserializer(data=request.data)
             if serializer_class.is_valid():
-                
+
                 with transaction.atomic():
                     serializer_class.save()
                 return Response({'message':serializer_class.data,"status":status.HTTP_201_CREATED},status.HTTP_201_CREATED)
             else:
-                return Response({'message':serializer_class,"status":status.HTTP_400_BAD_REQUEST},status.HTTP_400_BAD_REQUEST)
+                return Response({'message':serializer_class.errors,"status":status.HTTP_400_BAD_REQUEST},status.HTTP_400_BAD_REQUEST)
         except Exception as e:
             return Response({'message':e,"status":status.HTTP_400_BAD_REQUEST},status.HTTP_400_BAD_REQUEST)
         
@@ -101,7 +101,7 @@ class LoginAPI(APIView):
                             return Response({'message': 'Password is incorrect'}, status=status.HTTP_400_BAD_REQUEST)
                         
                     else:
-                        return Response({'message':serializer_class,"status":status.HTTP_400_BAD_REQUEST},status.HTTP_400_BAD_REQUEST) 
+                        return Response({'message':serializer_class.errors,"status":status.HTTP_400_BAD_REQUEST},status.HTTP_400_BAD_REQUEST) 
                 else:
                     return Response({'message': 'This account is inactive.'}, status=status.HTTP_401_UNAUTHORIZED)
             else:
